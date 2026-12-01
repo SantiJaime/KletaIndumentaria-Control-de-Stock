@@ -10,7 +10,14 @@
       "entrypoint": "src/main.ts"
     }
   },
-  "crons": [{ "path": "/api/health", "schedule": "0 12 * * *" }],
+  "schedules": {
+    "ping-db": {
+      "schedule": "0 */6 * * *",
+      "timezone": "America/Argentina/Buenos_Aires",
+      "path": "/api/health",
+      "requestMethod": "GET"
+    }
+  },
   "rewrites": [
     { "source": "/api/(.*)", "destination": { "service": "api" } },
     { "source": "/(.*)", "destination": { "service": "web" } }

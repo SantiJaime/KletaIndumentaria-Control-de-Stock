@@ -23,8 +23,8 @@ export class HealthController {
     private readonly config: ConfigService,
   ) {}
 
-  // La llama una vez por día el cron de Vercel (ver `vercel.json`): la consulta cuenta como actividad y evita que
-  // Supabase pause el proyecto del plan gratuito cuando el sistema no se usa. Pública porque el cron no tiene
+  // La llama cada 6 horas Vercel Schedules (ver `vercel.json`): la consulta cuenta como actividad y evita que
+  // Supabase pause el proyecto del plan gratuito cuando el sistema no se usa. Pública porque el schedule no tiene
   // sesión; si está definido CRON_SECRET (Vercel lo manda como `Authorization: Bearer ...`), lo exige.
   @Public()
   @Get()
