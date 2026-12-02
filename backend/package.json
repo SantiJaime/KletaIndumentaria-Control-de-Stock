@@ -61,13 +61,14 @@
     "prisma": {
       "mysql2": "^3.24.5",
       "@prisma/config": {
-        "deepmerge-ts": "^8.0.2"
+        "deepmerge-ts": "^8.0.2",
+        "effect": "^3.22.1"
       }
     }
   },
   "allowScripts": {
-    "prisma@7.10.0": true,
-    "@prisma/engines@7.10.0": true,
-    "bcrypt@6.0.0": true
+    "bcrypt@6.0.0": true,
+    "@prisma/engines@7.10.1": true,
+    "prisma@7.10.1": true
   }
 }
