@@ -38,7 +38,9 @@ export function useProductSearch(query: string, getSource?: () => InputSource) {
           ? findProductByBarcode(term, controller.signal).then((product) => (product ? [product] : []))
           : lookupProducts(term, controller.signal)
         request
-          .then((results) => setState({ key, results, error: null }))
+          .then((results) => {
+            if (!controller.signal.aborted) setState({ key, results, error: null })
+          })
           .catch((err: unknown) => {
             if (!controller.signal.aborted) setState({ key, results: [], error: getApiErrorMessage(err) })
           })

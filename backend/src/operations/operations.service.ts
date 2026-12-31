@@ -25,16 +25,17 @@ const PAGE_SIZE = 50;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 // Argentina no tiene horario de verano: el offset es fijo.
-const startOfDay = (isoDate: string) => new Date(`${isoDate}T00:00:00-03:00`);
+export const startOfDay = (isoDate: string) =>
+  new Date(`${isoDate}T00:00:00-03:00`);
 
 // Día de hoy en Argentina (yyyy-mm-dd); el locale en-CA da ese formato.
-const todayInArgentina = () =>
+export const todayInArgentina = () =>
   new Intl.DateTimeFormat('en-CA', {
     timeZone: 'America/Argentina/Buenos_Aires',
   }).format(new Date());
 
 /** Valida el rango y lo convierte al filtro de `createdAt`: desde las 00:00 de `fromDate` hasta antes de las 00:00 del día siguiente a `toDate` (días de Argentina). */
-function dateRangeFilter(fromDate: string, toDate: string) {
+export function dateRangeFilter(fromDate: string, toDate: string) {
   if (toDate < fromDate) {
     throw new BadRequestException(
       'La fecha hasta no puede ser anterior a la fecha desde',
